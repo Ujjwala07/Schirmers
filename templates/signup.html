@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up for Consultation - Geethanjali Eye Institute</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Arial&display=swap" rel="stylesheet">
+</head>
+<body>
+    {% include 'header.html' %}
+
+    <main>
+        <div class="container">
+            <div class="content-box" style="max-width: 600px; margin: 0 auto;">
+                <h2>Sign Up for a Consultation</h2>
+                <form method="POST" action="/signup">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="fullname" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" name="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" name="phone" placeholder="Enter your phone number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" name="age" min="1" max="120" placeholder="Enter your age" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Preferred Date for Consultation</label>
+                        <input type="text" name="preferred_date" placeholder="e.g., Next week, 25th Oct" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Reason for Consultation</label>
+                        <textarea name="reason" placeholder="Briefly describe your eye health concerns" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Create Password</label>
+                        <input type="password" name="password" placeholder="Create a password" required>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="btn-submit">Sign Up</button>
+                    </div>
+
+                    <p style="text-align: center; margin-top: 20px; color: #666;">
+                        Already have an account? <a href="/login" style="color: #6b5fba; font-weight: bold;">Login</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Geethanjali Eye Institute. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

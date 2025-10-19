@@ -92,6 +92,45 @@ def cancel():
     """Handle cancel button"""
     return redirect(url_for('home'))
 
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    """Handle user login"""
+    if request.method == 'POST':
+        email = request.form.get('email')
+        password = request.form.get('password')
+        return redirect(url_for('profile'))
+    return render_template('login.html')
+
+@app.route('/signup', methods=['GET', 'POST'])
+def signup():
+    """Handle user signup"""
+    if request.method == 'POST':
+        fullname = request.form.get('fullname')
+        email = request.form.get('email')
+        phone = request.form.get('phone')
+        return redirect(url_for('profile'))
+    return render_template('signup.html')
+
+@app.route('/profile')
+def profile():
+    """Display user profile"""
+    return render_template('profile.html')
+
+@app.route('/about')
+def about():
+    """Display about us page"""
+    return render_template('about.html')
+
+@app.route('/contact', methods=['GET', 'POST'])
+def contact():
+    """Handle contact form"""
+    if request.method == 'POST':
+        name = request.form.get('name')
+        email = request.form.get('email')
+        message = request.form.get('message')
+        return redirect(url_for('home'))
+    return render_template('contact.html')
+
 if __name__ == '__main__':
     load_model()
     app.run(host='0.0.0.0', port=5000, debug=True)

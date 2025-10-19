@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Geethanjali Eye Institute</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Arial&display=swap" rel="stylesheet">
+</head>
+<body>
+    {% include 'header.html' %}
+
+    <main>
+        <div class="container">
+            <div class="content-box">
+                <h2>My Profile</h2>
+                
+                <div class="profile-info">
+                    <p><strong>Name:</strong> John Doe</p>
+                    <p><strong>Email:</strong> john.doe@example.com</p>
+                    <p><strong>Phone:</strong> +91 98765 43210</p>
+                    <p><strong>Age:</strong> 35 years</p>
+                    <p><strong>Member Since:</strong> October 2025</p>
+                </div>
+
+                <h3>Recent Test Results</h3>
+                <div class="profile-info">
+                    <p><strong>Last Test Date:</strong> October 19, 2025</p>
+                    <p><strong>Schirmer's Test 1 (Left Eye):</strong> 15.5 mm</p>
+                    <p><strong>Schirmer's Test 1 (Right Eye):</strong> 16.2 mm</p>
+                    <p><strong>Status:</strong> <span style="color: #155724;">Healthy</span></p>
+                </div>
+
+                <h3>Upcoming Appointments</h3>
+                <div class="profile-info">
+                    <p><strong>Date:</strong> October 25, 2025</p>
+                    <p><strong>Time:</strong> 10:00 AM</p>
+                    <p><strong>Doctor:</strong> Dr. Rajesh Kumar</p>
+                    <p><strong>Location:</strong> Geethanjali Eye Institute - Hyderabad</p>
+                </div>
+
+                <div class="action-buttons" style="margin-top: 30px;">
+                    <a href="/" class="btn-primary">Take Schirmer's Test</a>
+                    <a href="/contact" class="btn-primary" style="margin-left: 15px;">Book Appointment</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Geethanjali Eye Institute. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

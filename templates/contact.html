@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Geethanjali Eye Institute</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Arial&display=swap" rel="stylesheet">
+</head>
+<body>
+    {% include 'header.html' %}
+
+    <main>
+        <div class="container">
+            <div class="content-box">
+                <h2>Contact Us</h2>
+                
+                <p style="text-align: center; margin-bottom: 30px;">Have questions or need assistance? We're here to help! Fill out the form below or reach us directly.</p>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 40px;">
+                    <div class="profile-info">
+                        <h3 style="color: #6b5fba; margin-bottom: 15px;">📞 Call Us</h3>
+                        <p><strong>Main Line:</strong> +91 040 1234 5678</p>
+                        <p><strong>Emergency:</strong> +91 98765 43210</p>
+                        <p><strong>Hours:</strong> 24/7 Emergency Services</p>
+                    </div>
+
+                    <div class="profile-info">
+                        <h3 style="color: #6b5fba; margin-bottom: 15px;">✉️ Email Us</h3>
+                        <p><strong>General Inquiries:</strong> info@geethanjali.org</p>
+                        <p><strong>Appointments:</strong> appointments@geethanjali.org</p>
+                        <p><strong>Support:</strong> support@geethanjali.org</p>
+                    </div>
+
+                    <div class="profile-info">
+                        <h3 style="color: #6b5fba; margin-bottom: 15px;">📍 Visit Us</h3>
+                        <p><strong>Head Office:</strong></p>
+                        <p>Geethanjali Eye Institute<br>
+                        Banjara Hills, Hyderabad<br>
+                        Telangana - 500034</p>
+                    </div>
+                </div>
+
+                <h3 style="text-align: center; margin-bottom: 30px;">Send us a Message</h3>
+                
+                <form method="POST" action="/contact" style="max-width: 700px; margin: 0 auto;">
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" name="name" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" name="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" name="phone" placeholder="Enter your phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <input type="text" name="subject" placeholder="What is this regarding?" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea name="message" placeholder="Type your message here..." required></textarea>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="btn-submit">Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Geethanjali Eye Institute. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

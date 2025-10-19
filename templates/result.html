@@ -8,57 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Arial&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="top-bar">
-        <div class="container top-bar-content">
-            <div class="top-bar-left">
-                <span>📍 12+ Branches across TG & AP</span>
-                <span>📞 +91 040 1234 5678</span>
-                <span>✉ info@geethanjali.org</span>
-            </div>
-            <div class="top-bar-right">
-                <span>⭐ 4.8/5 (Based on 1500+ Google reviews)</span>
-                <div class="social-icons">
-                    <a href="#" title="Instagram">📷</a>
-                    <a href="#" title="Twitter">🐦</a>
-                    <a href="#" title="LinkedIn">💼</a>
-                    <a href="#" title="Facebook">📘</a>
-                    <a href="#" title="YouTube">📹</a>
-                </div>
-                <button class="call-btn">Call us</button>
-            </div>
-        </div>
-    </div>
-
-    <header>
-        <div class="container header-content">
-            <div class="logo-section">
-                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Geethanjali Eye Institute" class="logo">
-                <div class="tagline">
-                    <h1>Geethanjali Eye Institute</h1>
-                    <p>Your Vision Our Mission!</p>
-                </div>
-            </div>
-            <nav>
-                <ul>
-                    <li><a href="/">Home</a></li>
-                    <li><a href="#">About Us</a></li>
-                    <li class="dropdown">
-                        <a href="#">Specialities ▼</a>
-                        <ul class="dropdown-menu">
-                            <li><a href="#">Sjogren's syndrome</a></li>
-                            <li><a href="#">Lasik</a></li>
-                            <li><a href="#">Cataract Surgery</a></li>
-                            <li><a href="#">Glaucoma Treatment</a></li>
-                            <li><a href="#">Retina Care</a></li>
-                        </ul>
-                    </li>
-                    <li><a href="#">Blogs</a></li>
-                    <li><a href="#">Our Doctors</a></li>
-                    <li><a href="#">Contact Us</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+    {% include 'header.html' %}
 
     <main>
         <div class="container result-container">
