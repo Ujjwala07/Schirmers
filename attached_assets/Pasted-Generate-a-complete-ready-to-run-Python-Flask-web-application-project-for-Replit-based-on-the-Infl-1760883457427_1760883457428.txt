@@ -1,0 +1,34 @@
+Generate a complete, ready-to-run Python Flask web application project for Replit based on the "Influence of Digital Lens Utilization on Eye Dryness through Schirmer’s Effect Using Machine Learning" mini project. The project must include all required components, functions, and design elements to match the provided screenshots and descriptions.
+Project Overview:
+
+The app is a web-based tool for predicting Schirmer's test results for dry eye syndrome based on user input from a form with 23 questions.
+Use Python 3.12 or compatible.
+Train a Random Forest Regressor model using a synthetic dataset of 300 samples (or allow for a real CSV dataset).
+The model predicts Schirmer's test values for both left and right eyes in two tests (4 values total, as shown in the result screenshot).
+Design the screens to closely match the screenshots:
+
+Home page: Header with "Geethanjali Eye Institute" logo (use a placeholder image if needed), tagline "Your Vision Our Mission!", navigation bar with links: About Us, Specialities (dropdown with items like Sjogren's syndrome, Lasik, etc.), Blogs, Our Doctors, Contact Us, Sign up for a Consultation, Login, Profile.
+Top bar with location ("12+ Branches across TG & AP"), phone, email, reviews ("4.8/5 (Based on 1500+ Google reviews)"), social icons (Instagram, Twitter, LinkedIn, Facebook, YouTube), "Call us" button.
+Main content: "Online Schirmer's Test Predictor" title, carousel-like section with text (e.g., "Is it advisable to dedicate extended periods to using digital devices?" with description and an eye exam image).
+Form: Below the carousel, a white rounded box with "Fill the below form to know your results" title, numbered questions (1-23), radio buttons for choices, text inputs for symptom counts, blue "Predict" button, red "Cancel" button.
+Result page: Header and navigation same as home, centered white box with "Predictions:" heading, list of "Schirmer's Test 1 Left Eye Prediction: X.XX", "Right Eye Prediction: Y.YY", "Schirmer's Test 2 Left Eye Prediction: Z.ZZ", "Right Eye Prediction: W.WW", green "Hurray! You are not prone to dry eye syndrome. But please take care." message (or red warning if values <10 mm), sidebar with "Contact your Ophthalmologist if you experience dryness in eyes" text and image.
+
+
+Use CSS for styling: Light purple/blue color scheme, centered elements, rounded corners, shadows for boxes, Pacifico font for headings, Arial for body.
+Use placeholder images for logo and result visual; assume they are in static/images.
+
+Required Components and Functions:
+
+train_model.py: Script to generate synthetic dataset (300 samples), train Random Forest Regressor to predict 4 values (left/right for two tests; perhaps by varying inputs or multiple models), save model to pkl file.
+app.py: Flask app to load model, serve home form, process input, predict, display result.
+Templates: miniproject.html for form, result.html for prediction.
+Static: css/styles.css for design, images/logo.png and images/mini-canva.jpg.
+Functions: In app.py, home route for form, predict route for POST processing and prediction.
+
+Replit-Specific Instructions:
+
+Create a new Python repl in Replit.
+Add all files in the root directory or subfolders as specified.
+Install packages via the "Packages" tab or shell: flask, numpy, scikit-learn.
+Set run command to "python app.py" in .replit file.
+Run the repl to start the server; use the webview pane to view the app.
