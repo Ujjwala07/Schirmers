@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schirmer's Test Predictor - Geethanjali Eye Institute</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Arial&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="top-bar-left">
+                <span>📍 12+ Branches across TG & AP</span>
+                <span>📞 +91 040 1234 5678</span>
+                <span>✉ info@geethanjali.org</span>
+            </div>
+            <div class="top-bar-right">
+                <span>⭐ 4.8/5 (Based on 1500+ Google reviews)</span>
+                <div class="social-icons">
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="Twitter">🐦</a>
+                    <a href="#" title="LinkedIn">💼</a>
+                    <a href="#" title="Facebook">📘</a>
+                    <a href="#" title="YouTube">📹</a>
+                </div>
+                <button class="call-btn">Call us</button>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo-section">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Geethanjali Eye Institute" class="logo">
+                <div class="tagline">
+                    <h1>Geethanjali Eye Institute</h1>
+                    <p>Your Vision Our Mission!</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li class="dropdown">
+                        <a href="#">Specialities ▼</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">Sjogren's syndrome</a></li>
+                            <li><a href="#">Lasik</a></li>
+                            <li><a href="#">Cataract Surgery</a></li>
+                            <li><a href="#">Glaucoma Treatment</a></li>
+                            <li><a href="#">Retina Care</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">Blogs</a></li>
+                    <li><a href="#">Our Doctors</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#" class="btn-primary">Sign up for a Consultation</a></li>
+                    <li><a href="#">Login</a></li>
+                    <li><a href="#">Profile</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h2 class="main-title">Online Schirmer's Test Predictor</h2>
+            
+            <div class="carousel-section">
+                <div class="carousel-content">
+                    <h3>Is it advisable to dedicate extended periods to using digital devices?</h3>
+                    <p>Prolonged screen time can lead to digital eye strain, dry eyes, and other vision problems. Our Schirmer's test predictor helps assess your risk of dry eye syndrome based on your digital habits and lifestyle factors.</p>
+                    <img src="{{ url_for('static', filename='images/mini-canva.jpg') }}" alt="Eye Examination" class="carousel-image">
+                </div>
+            </div>
+
+            <div class="form-container">
+                <h3>Fill the below form to know your results</h3>
+                <form method="POST" action="/predict">
+                    <div class="form-group">
+                        <label>1. What is your age?</label>
+                        <input type="number" name="age" min="18" max="100" value="35" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>2. What is your gender?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="gender" value="0" checked> Male</label>
+                            <label><input type="radio" name="gender" value="1"> Female</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>3. How many hours per day do you use digital devices?</label>
+                        <input type="number" name="digital_device_hours" min="0" max="24" step="0.5" value="8" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>4. How many continuous hours do you spend on screens without breaks?</label>
+                        <input type="number" name="screen_time_continuous" min="0" max="12" step="0.5" value="2" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>5. How often do you take breaks while using digital devices?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="breaks_frequency" value="0"> Never</label>
+                            <label><input type="radio" name="breaks_frequency" value="1"> Rarely</label>
+                            <label><input type="radio" name="breaks_frequency" value="2" checked> Sometimes</label>
+                            <label><input type="radio" name="breaks_frequency" value="3"> Often</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>6. What is your typical distance from the screen (in cm)?</label>
+                        <input type="number" name="distance_from_screen" min="20" max="100" value="50" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>7. What type of lighting do you usually work in?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="lighting_condition" value="0"> Dim</label>
+                            <label><input type="radio" name="lighting_condition" value="1" checked> Moderate</label>
+                            <label><input type="radio" name="lighting_condition" value="2"> Bright</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>8. What is your average blink rate per minute?</label>
+                        <input type="number" name="blink_rate" min="0" max="30" step="1" value="12" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>9. Do you experience eye strain frequently?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="eye_strain" value="0" checked> No</label>
+                            <label><input type="radio" name="eye_strain" value="1"> Yes</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>10. Do you experience redness in your eyes?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="redness" value="0" checked> No</label>
+                            <label><input type="radio" name="redness" value="1"> Yes</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>11. Do you experience a burning sensation in your eyes?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="burning_sensation" value="0" checked> No</label>
+                            <label><input type="radio" name="burning_sensation" value="1"> Yes</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>12. Do you experience itching in your eyes?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="itching" value="0" checked> No</label>
+                            <label><input type="radio" name="itching" value="1"> Yes</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>13. Do you experience watery eyes?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="watery_eyes" value="0" checked> No</label>
+                            <label><input type="radio" name="watery_eyes" value="1"> Yes</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>14. Do you experience blurred vision?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="blurred_vision" value="0" checked> No</label>
+                            <label><input type="radio" name="blurred_vision" value="1"> Yes</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>15. Do you experience light sensitivity?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="light_sensitivity" value="0" checked> No</label>
+                            <label><input type="radio" name="light_sensitivity" value="1"> Yes</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>16. Do you use contact lenses?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="contact_lens_use" value="0" checked> No</label>
+                            <label><input type="radio" name="contact_lens_use" value="1"> Yes</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>17. Are you currently on any medications?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="medication_use" value="0" checked> No</label>
+                            <label><input type="radio" name="medication_use" value="1"> Yes</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>18. How often are you exposed to air conditioning?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="air_conditioning_exposure" value="0"> Rarely</label>
+                            <label><input type="radio" name="air_conditioning_exposure" value="1" checked> Sometimes</label>
+                            <label><input type="radio" name="air_conditioning_exposure" value="2"> Always</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>19. How many hours per day do you spend on outdoor activities?</label>
+                        <input type="number" name="outdoor_activity" min="0" max="10" step="0.5" value="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>20. Do you smoke?</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="smoking" value="0" checked> No</label>
+                            <label><input type="radio" name="smoking" value="1"> Yes</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>21. How many cups of caffeinated beverages do you consume daily?</label>
+                        <input type="number" name="caffeine_intake" min="0" max="10" step="0.5" value="2" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>22. How many hours of sleep do you get per night?</label>
+                        <input type="number" name="sleep_hours" min="0" max="12" step="0.5" value="7" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>23. How many liters of water do you drink daily?</label>
+                        <input type="number" name="hydration_level" min="0" max="6" step="0.5" value="2" required>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="btn-predict">Predict</button>
+                        <button type="button" class="btn-cancel" onclick="window.location.href='/'">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Geethanjali Eye Institute. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
